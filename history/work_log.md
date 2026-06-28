@@ -1,3 +1,5 @@
 - 實作 /user API 功能 (包含 CRUD)，新增 PyMySQL 依賴，並於 docker-compose.yml 加入連線環境變數設定。
 - 新增 cryptography 套件以支援 MySQL 8+ 的 caching_sha2_password 認證。
 - 新增 /user 網頁介面 (Glassmorphism 風格)，並將資料庫 CRUD API 搬移至 /api/user。
+- 新增 /gcp 頁面與 API，整合 GCP ADC 憑證以瀏覽 Cloud Storage Buckets
+- 將 google-cloud-storage 版本指定為 3.12
