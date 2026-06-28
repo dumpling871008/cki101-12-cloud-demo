@@ -21,22 +21,29 @@ def get_db_connection():
         cursorclass=pymysql.cursors.DictCursor
     )
 
+import time
+
 def init_db():
-    try:
-        conn = get_db_connection()
-        with conn.cursor() as cursor:
-            # 建立 users 資料表
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS users (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    name VARCHAR(255) NOT NULL,
-                    age INT NOT NULL
-                )
-            ''')
-        conn.commit()
-        conn.close()
-    except Exception as e:
-        print(f"Database initialization failed: {e}")
+    max_retries = 30
+    for i in range(max_retries):
+        try:
+            conn = get_db_connection()
+            with conn.cursor() as cursor:
+                # 建立 users 資料表
+                cursor.execute('''
+                    CREATE TABLE IF NOT EXISTS users (
+                        id INT AUTO_INCREMENT PRIMARY KEY,
+                        name VARCHAR(255) NOT NULL,
+                        age INT NOT NULL
+                    )
+                ''')
+            conn.commit()
+            conn.close()
+            print("Database initialized successfully!")
+            return
+        except Exception as e:
+            print(f"Database initialization failed, retrying in 3 seconds... ({i+1}/{max_retries}) - Error: {e}")
+            time.sleep(3)
 
 # 在啟動前嘗試初始化資料庫
 with app.app_context():
